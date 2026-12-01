@@ -13,6 +13,40 @@
   document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
     document.getElementById('nav-links').classList.remove('open');
   }));
+
+  /* === ROLE SWITCHER === */
+  const roleProfiles = {
+    analyst: {
+      title: 'Data Analyst',
+      description: 'I turn raw data into clear insights using Python, SQL, exploratory analysis, dashboards, and statistics. My experience includes a SparkLab internship and practical projects in analytics and reporting.'
+    },
+    python: {
+      title: 'Python Developer',
+      description: 'I build practical Python applications with Flask, database integrations, data processing, NLP, OCR, APIs, and desktop interfaces. My projects focus on useful workflows and maintainable backend logic.'
+    },
+    software: {
+      title: 'Software Developer',
+      description: 'I develop complete software solutions across frontend, backend, databases, and deployment. I use JavaScript, HTML, CSS, Python, Flask, SQL, and modern tools to create reliable web and desktop applications.'
+    }
+  };
+
+  const roleTitle = document.getElementById('hero-role');
+  const roleDescription = document.getElementById('hero-description');
+  const roleTabs = document.querySelectorAll('.role-tab');
+
+  roleTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const profile = roleProfiles[tab.dataset.role];
+      roleTabs.forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-pressed', 'true');
+      roleTitle.textContent = profile.title;
+      roleDescription.textContent = profile.description;
+    });
+  });
  
   /* === SCROLL REVEAL === */
   const revealEls = document.querySelectorAll('.reveal');

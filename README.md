@@ -1,62 +1,40 @@
-# Modern Portfolio Website
+# Sandip Yedage — Portfolio Website
+
+Personal portfolio website for **Sandip Yedage** (B.Tech Computer Science graduate seeking Data Analyst, Python Developer, and Software Developer roles), built with plain HTML, CSS, and vanilla JavaScript and hosted as a static site.
 
 ## Overview
 
-This is a modern, responsive portfolio website template designed for developers and designers to showcase their work. The website features a clean and professional design with smooth animations and interactive elements.
+The site showcases Sandip Yedage's background, experience, technical skills, certifications, featured projects, and contact options in a single-page responsive layout.
 
 ## Features
 
-- Fully responsive design that works on all devices
-- Modern and clean UI with smooth animations
-- Interactive project filtering
-- Skills section with progress bars
-- Contact form with validation
-- Smooth scrolling navigation
-- Cross-browser compatible
+- **Responsive single-page layout** with fixed glassmorphic header, mobile navigation drawer (with `aria-expanded`, `Escape`, and outside-click closing), and smooth anchor scrolling (`scroll-padding-top` offset for the fixed header)
+- **Interactive hero role switcher** toggling between *Data Analyst*, *Python Developer*, and *Software Developer* summaries
+- **Scroll-triggered reveal animations** via `IntersectionObserver` with graceful fallback and `prefers-reduced-motion` support
+- **Sections** for Home, About, Experience, Skills (pill groups), Certifications, Projects (with live demo and GitHub source links), and Contact
+- **Async contact form** integrated with Formspree, complete with loading state, error handling, and accessible toast notifications (`role="status"`, `aria-live="polite"`)
 
 ## Technologies Used
 
-- HTML5
-- CSS3 (with custom properties and flexbox/grid layouts)
-- JavaScript (vanilla, no frameworks)
-- Font Awesome for icons
-- Google Fonts
+- **HTML5** (`index.html`)
+- **CSS3** (`styles.css`) — custom properties, Flexbox, CSS Grid, responsive breakpoints
+- **Vanilla JavaScript** (`script.js`) — role switcher, navigation drawer, `IntersectionObserver` scroll reveal, async `fetch` form submission
+- **Font Awesome 6.7.2** (via CDN) & **Google Fonts** (`DM Sans`, `Space Grotesk`, `JetBrains Mono`)
 
-## How to Use
+## File Structure
 
-### Basic Setup
-
-# Modern Portfolio Website
-
-## Overview
-
-This is a modern, responsive portfolio website template for developers and designers to showcase work. It uses plain HTML, CSS and JavaScript and is easy to customize and deploy as a static site.
-
-## Features
-
-- Fully responsive layout
-- Clean UI with smooth animations
-- Project gallery with filtering
-- Skills section with progress indicators
-- Contact form (front-end validation)
-- Smooth scrolling navigation
-
-## Technologies
-
-- HTML5
-- CSS3 (variables, Flexbox, Grid)
-- Vanilla JavaScript
-- Font Awesome (icons)
-- Google Fonts
+- `index.html` — main portfolio page and semantic sections
+- `styles.css` — design tokens, layout, components, animations, and responsive rules
+- `script.js` — interactive UI behavior and contact form submission
+- `src/` — local images (profile photo, certification badges, project screenshots) and resume PDF (`src/sandip_yedage_resume.pdf`)
+- `package.json` & `.nvmrc` — project metadata and Node.js `24.x` engine specification
+- `BUG_REPORT.md` — record of audited bugs, root causes, fixes, and verification results
+- `.vscode/settings.json` — Live Server port configuration (`5502`)
 
 ## Getting Started
 
-1. Clone or download this repository
-2. Open `index.html` in your browser to preview, or run a simple local server (recommended)
-
-### Run locally (recommended)
-
-Use one of these quick methods to serve the site locally:
+1. Clone or download this repository.
+2. Open `index.html` directly in a browser, or run a local static server:
 
 Using Python 3:
 
@@ -64,59 +42,41 @@ Using Python 3:
 python -m http.server 8000
 ```
 
-Using Node (http-server):
+Using Node.js:
 
 ```bash
 npx http-server -p 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then visit `http://localhost:8000` (or use VS Code Live Server on port `5502`).
 
-## File Structure
+## Styling Tokens
 
-- `index.html` — main page
-- `styles.css` — site styles
-- `script.js` — interactive behaviour
-- `src/` — optional assets or source files
-
-## Customization
-
-- Replace text, images and links in `index.html` to add your content
-- Update color variables and layout in `styles.css`
-- Replace placeholder project images and update project links
-
-### Styling variables (example)
+Key CSS custom properties defined in `styles.css`:
 
 ```css
 :root {
-  --primary-color: #6c63ff;
-  --secondary-color: #f50057;
-  --dark-color: #2c2c2c;
-  --light-color: #f4f4f4;
-  --transition: all 0.3s ease;
-  --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  --border-radius: 8px;
+  --void: #030304;
+  --surface: #0F1115;
+  --surface2: #141720;
+  --fg: #FFFFFF;
+  --muted: #94A3B8;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(247, 147, 26, 0.45);
+  --orange: #F7931A;
+  --burnt: #EA580C;
+  --gold: #FFD600;
 }
 ```
 
-## Browser compatibility
+## Verification
 
-Works in modern browsers: Chrome, Firefox, Safari, Edge.
+Syntax check for JavaScript (Node.js 24+):
+
+```bash
+node --check script.js
+```
 
 ## Deployment
 
-Deploy to any static host: GitHub Pages, Netlify, Vercel, or S3.
-
-## Contributing
-
-PRs and improvements welcome. Open an issue for larger changes or ideas.
-
-## License
-
-Use this template freely for personal projects. Add a license file if you need a specific license.
-
-## Credits
-
-- Font Awesome
-- Google Fonts
-- Placeholder images from [placehold.co](https://placehold.co)
+Hosted as a static site via GitHub Pages (`sandip4518.github.io`) and compatible with any static host (Netlify, Vercel, Cloudflare Pages, S3).

@@ -31,7 +31,7 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
           <span class="hamburger"></span>
         </button>
       </nav>
@@ -64,11 +64,11 @@
             <a href="src/sandip_yedage_resume.pdf" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-download"></i> Open Resume</a>
           </div>
           <div class="hero-socials">
-            <a href="https://github.com/sandip4518" target="_blank" aria-label="GitHub"><i
+            <a href="https://github.com/sandip4518" target="_blank" rel="noopener" aria-label="GitHub"><i
                 class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/sandip-yedage" target="_blank" aria-label="LinkedIn"><i
+            <a href="https://www.linkedin.com/in/sandip-yedage" target="_blank" rel="noopener" aria-label="LinkedIn"><i
                 class="fab fa-linkedin"></i></a>
-            <a href="https://x.com/sandipye45" target="_blank" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://x.com/sandipye45" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
           </div>
         </div>
       </div>
@@ -84,7 +84,7 @@
       </div>
       <div class="about-grid">
         <div class="about-img-wrap reveal">
-          <img src="./src/sandy.jpeg" alt="Sandip Yedage" />
+          <img src="src/sandy.jpeg" alt="Sandip Yedage" />
         </div>
         <div class="about-text reveal">
           <h3 class="font-heading">A bit about me</h3>
@@ -378,7 +378,7 @@
   </footer>
 
   <!-- TOAST -->
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
